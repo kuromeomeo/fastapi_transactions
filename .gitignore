@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+.config/
+*.pyc
+*.pyo
+*.pyd
+*.swp
+*.swo
+
+# Virtualenv
+venv/
+env/
+.venv/
+
+# pytest
+tests/.pytest_cache/
+.pytest_cache/
+*.log
+
+# Editor files
+.vscode/
+.idea/
+
+# MacOS system files
+.DS_Store
+
+# Windows system files
+Thumbs.db
