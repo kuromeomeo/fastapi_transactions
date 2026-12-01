@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from app.core.database import get_database
 from app.utils.ultis import serialize_transaction
 import logging
@@ -84,3 +84,13 @@ async def get_user_fraudulent_transactions(user_id: int):
     logger.info(f"Getting fraudulent transactions for user {user_id}.")
     result = [serialize_transaction(doc) async for doc in db.transactions.find({"user_id": user_id, "status": "fraud_detected"})]
     return result
+
+
+@router.get("/transactions/{transaction_id}", responses={404: {"description": "Transaction not found"}})
+async def get_transaction(transaction_id: str):
+    """Look up a transaction by the ID returned when it was submitted."""
+    db = await get_database()
+    transaction = await db.transactions.find_one({"transaction_id": transaction_id})
+    if transaction is None:
+        raise HTTPException(status_code=404, detail="Transaction not found")
+    return serialize_transaction(transaction)

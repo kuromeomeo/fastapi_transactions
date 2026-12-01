@@ -39,6 +39,13 @@ To run specific tests, you can use:
 - **GET /transactions/failed/{user_id}**: Get failed transactions for a specific user.
 - **GET /transactions/fraudulent**: Get fraudulent transactions.
 - **GET /transactions/fraudulent/{user_id}**: Get fraudulent transactions for a specific user.
+- **GET /transactions/{transaction_id}** looks up a transaction and its current status using the ID returned by `POST /transaction`. It returns `404` if no transaction matches.
+
+Replace the example ID with the `transaction_id` from your `POST /transaction` response.
+
+```sh
+curl http://localhost:8000/transactions/507f1f77bcf86cd799439011
+```
 
 ## License
 
