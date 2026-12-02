@@ -34,7 +34,11 @@ async def process_transaction(message: str):
 
         # Get the last successful transaction (excluding this one)
         last_tx = await db.transactions.find_one(
-            {"user_id": user_id, "transaction_id": {"$ne": transaction_id}},
+            {
+                "user_id": user_id,
+                "status": "success",
+                "transaction_id": {"$ne": transaction_id},
+            },
             sort=[("timestamp", -1)]
         )
 
