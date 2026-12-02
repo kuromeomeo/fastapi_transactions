@@ -49,7 +49,7 @@ async def create_transaction(tx: TransactionIn, background_tasks: BackgroundTask
         logger.debug(f"[FRAUD CHECK 1] User {tx.user_id} with amount {tx.amount}")
         transaction_count = await db.transactions.count_documents({
             "user_id": tx.user_id,
-            "timestamp": {"$gt": datetime.utcnow() - timedelta(seconds=10)}
+            "timestamp": {"$gt": (datetime.utcnow() - timedelta(seconds=10)).isoformat()}
         })
         logger.debug(f"[FRAUD CHECK 1] Transactions in last 10 seconds: {transaction_count}")
 
