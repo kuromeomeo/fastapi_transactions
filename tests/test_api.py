@@ -72,6 +72,7 @@ async def test_user_transactions(async_client: httpx.AsyncClient):
     res = await async_client.get(f"/transactions/history/{user_id}")
     assert res.status_code == 200
     txs = res.json()
+    assert txs
     assert all(tx["user_id"] == user_id for tx in txs)
 
 ###############################################################################
@@ -95,6 +96,7 @@ async def test_user_failed_transactions(async_client: httpx.AsyncClient):
     res = await async_client.get(f"/transactions/failed/{user_id}")
     assert res.status_code == 200
     txs = res.json()
+    assert txs
     assert all(tx["user_id"] == user_id and tx["status"] == "failed" for tx in txs)
 
 ###############################################################################
@@ -120,6 +122,7 @@ async def test_user_fraudulent_transactions(async_client: httpx.AsyncClient):
     res = await async_client.get(f"/transactions/fraudulent/{user_id}")
     assert res.status_code == 200
     frauds = res.json()
+    assert frauds
     assert all(tx["user_id"] == user_id and tx["status"] == "fraud_detected" for tx in frauds)
 
 ###############################################################################
